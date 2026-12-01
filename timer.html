@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COIN RUSH Timer - Free Game Timer by Sayan Das</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0a2a0a;color:white;text-align:center}
+header{padding:35px 15px;background:linear-gradient(#2e8b57,#0a2a0a)}
+header h1{font-size:42px;color:#ffd700}
+header h1 span{color:#00e5ff}
+.btn{display:inline-block;padding:14px 28px;margin:10px 8px;border-radius:40px;font-weight:900;font-size:18px;text-decoration:none;color:black}
+.blue{background:#00ccff}
+.green{background:#00ff88}
+.scroll-msg{background:#ffd700;color:black;padding:14px 18px;border-radius:14px;font-weight:900;font-size:18px;margin:18px auto;max-width:400px;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+section{padding:20px 15px;max-width:750px;margin:auto}
+h2{color:#ffd700;margin:30px 0 15px;font-size:26px}
+.card{background:rgba(255,255,255,0.12);border-radius:18px;padding:20px;margin:14px 0;text-align:left}
+.card h3{color:#ffd700;margin-bottom:8px}
+.card p{line-height:1.6;font-size:16px}
+.timer-box{background:white;color:black;border-radius:20px;padding:25px;margin:20px 0}
+#time{font-size:70px;font-weight:900;color:#ff3333}
+.tbtn{padding:14px 22px;margin:6px;border:none;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+.tip{background:#001a00;border-left:5px solid #00ff88;border-radius:12px;padding:16px;margin:12px 0;text-align:left}
+footer{padding:25px;font-size:13px;opacity:0.9;line-height:1.8;background:#000}
+.apk-msg{display:none;background:#ff3333;color:white;padding:14px;border-radius:12px;font-weight:bold;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div style="font-size:70px">⏱️🪙</div>
+<h1>COIN<span>RUSH</span> TIMER</h1>
+<p style="margin-top:10px;font-size:18px">Free Timer Tool for COIN RUSH Players</p>
+<p style="font-size:14px;margin-top:8px">Made By Sayan Das | Version 1.1 | 28 November 2026</p>
+<br>
+<div class="scroll-msg">⬇️ SCROLL DOWN TO DOWNLOAD OR PLAY ⬇️</div>
+<br>
+<a class="btn blue" href="index.html" style="background:#00ccff">🏠 HOME</a>
+</header>
+
+<section>
+<h2>⏱️ USE THE TIMER</h2>
+<div class="timer-box">
+<div id="time">60</div>
+<p>Seconds Left</p>
+<br>
+<button class="tbtn" style="background:#ffd700" onclick="setTime(60)">1 MIN</button>
+<button class="tbtn" style="background:#00ccff" onclick="setTime(120)">2 MIN</button>
+<button class="tbtn" style="background:#00ff88" onclick="setTime(180)">3 MIN</button>
+<button class="tbtn" style="background:#ff9a00" onclick="setTime(300)">5 MIN</button>
+<button class="tbtn" style="background:#ff6600;color:white" onclick="setTime(600)">10 MIN</button>
+<br><br>
+<button class="tbtn" style="background:#00ff88;font-size:20px;padding:16px 30px" onclick="startTimer()">▶ START TIMER</button>
+<button class="tbtn" style="background:#ff3333;color:white" onclick="stopTimer()">⏹ STOP</button>
+<button class="tbtn" style="background:#ccc" onclick="resetTimer()">🔄 RESET</button>
+<p id="timerMsg" style="margin-top:12px;font-weight:bold">Choose a time and press START!</p>
+</div>
+
+<h2>🎮 WHAT IS COIN RUSH TIMER?</h2>
+<div class="card">
+<p><b>COIN RUSH TIMER</b> is a free helper tool for COIN RUSH players. Just like Minecraft websites have timers, guides and tools, this page helps you time your runs!</p><br>
+<p>COIN RUSH is a 3D Endless Runner game by <b>Sayan Das</b>. You collect coins, dodge red blocks, and survive as long as you can.</p>
+</div>
+
+<h2>✨ WHY USE THIS TIMER?</h2>
+<div class="card"><h3>🏆 Challenge Your Friends</h3><p>Set timer to 2 minutes. Who gets more coins?</p></div>
+<div class="card"><h3>⏱️ Practice Mode</h3><p>Practice with 1 minute runs, then 5, then 10.</p></div>
+<div class="card"><h3>🎯 Speed Run Challenge</h3><p>Do COIN RUSH Speed Runs like Minecraft Speed Runners!</p></div>
+<div class="card"><h3>📱 Works On All Devices</h3><p>Works on Mobile, Tablet and Laptop. No download needed.</p></div>
+
+<h2>🕹️ HOW TO USE TIMER WITH GAME</h2>
+<div class="card">
+<p><b>Step 1:</b> Open COIN RUSH game in one tab, Timer in another.<br><br>
+<b>Step 2:</b> Choose same time in game and timer.<br><br>
+<b>Step 3:</b> Press START on timer AND PLAY in game at same time.<br><br>
+<b>Step 4:</b> When timer says TIME UP, check your Score!</p>
+</div>
+
+<h2>💡 PRO TIPS</h2>
+<div class="tip">💡 In 1 Minute runs, go for coins fast!</div>
+<div class="tip">💡 In 10 Minute runs, play safe. Dodge first!</div>
+<div class="tip">💡 Buy Magnet for 800 coins before timed run.</div>
+<div class="tip">💡 Use Respawn (500 coins) if you die near end.</div>
+
+<h2>❓ TIMER FAQ</h2>
+<div class="card"><h3>Is this timer free?</h3><p>Yes! 100% Free. Made by Sayan Das.</p></div>
+<div class="card"><h3>Who made COIN RUSH?</h3><p>Sayan Das made COIN RUSH alone. Made on 28 November 2026.</p></div>
+<div class="card"><h3>What is COIN RUSH?</h3><p>A 3D Endless Runner - collect coins (+10), dodge blocks, Magnet (800), Respawn (500), Daily Reward (+100). 3 difficulties, 6 time modes including ENDLESS.</p></div>
+
+<h2>👨‍💻 ABOUT THE CREATOR</h2>
+<div class="card">
+<p><b>Creator:</b> Sayan Das<br>
+<b>Game:</b> COIN RUSH - Version 1.1 ENDLESS<br>
+<b>Made On:</b> 28 November 2026<br>
+<b>Made With:</b> HTML, CSS & JavaScript</p>
+</div>
+
+<div style="background:linear-gradient(135deg,#ff9a00,#ffd700);color:black;border-radius:20px;padding:25px;margin-top:20px">
+<h2 style="color:black;margin:0">🔥 READY TO PLAY?</h2>
+<p style="color:black;margin:10px 0">Timer is ready. Now play the real game!</p>
+<a class="btn green" href="#" onclick="apkAlert();return false;" style="background:#00ff88">⬇️ DOWNLOAD APK</a>
+<p id="apkMsgBottom" class="apk-msg">⚠️ APK Not Released Yet!<br>Please choose the option below - PLAY IN BROWSER 👇</p>
+<br>
+<a class="btn blue" href="https://sd1207090-rgb.github.io/CoinRush3D-/" style="background:#00ccff">▶ PLAY IN BROWSER</a>
+<p style="color:black;font-size:13px;margin-top:10px">No login. No install. Just tap and play!</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Sayan Das - COIN RUSH TIMER<br>
+⚠️ If any other website claims this game is theirs, it's FAKE. This belongs to Sayan Das only.</p>
+</footer>
+
+<script>
+let total=60, left=60, interval=null;
+function setTime(s){ stopTimer(); total=s; left=s; document.getElementById('time').innerText=left; document.getElementById('timerMsg').innerText="Ready! Press START for "+(s/60)+" minute run!"; }
+function startTimer(){ if(interval) return; document.getElementById('timerMsg').innerText="Timer Running... Go! Go! Go! 🪙"; interval=setInterval(()=>{ left--; document.getElementById('time').innerText=left; if(left<=0){ clearInterval(interval); interval=null; document.getElementById('timerMsg').innerText="⏰ TIME UP! Check your Score!"; alert("TIME UP! ⏰ Check your COIN RUSH Score!"); } },1000); }
+function stopTimer(){ if(interval){ clearInterval(interval); interval=null; document.getElementById('timerMsg').innerText="Timer Paused at "+left+" seconds."; } }
+function resetTimer(){ stopTimer(); left=total; document.getElementById('time').innerText=left; document.getElementById('timerMsg').innerText="Reset! Ready to go again!"; }
+function apkAlert(){
+  var b=document.getElementById('apkMsgBottom');
+  if(b) b.style.display='block';
+  alert("⚠️ APK Not Released Yet!\n\nPlease choose the option below - PLAY IN BROWSER");
+}
+</script>
+</body>
+  </html>

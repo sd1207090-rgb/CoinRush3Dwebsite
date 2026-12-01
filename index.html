@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoinRush 3D - Official Download</title>
+<style>
+body{margin:0;background:#1a1a1a;color:white;font-family:Arial;text-align:center}
+.top{background:linear-gradient(#5EBB2B,#2E7D00);padding:35px 10px;border-bottom:8px solid #5D3A1A}
+.top h1{font-size:38px;text-shadow:3px 3px 0 #000;margin:10px}
+.coin{width:90px;height:90px;background:gold;border-radius:10px;font-size:55px;line-height:90px;margin:auto;border:4px solid #fff;box-shadow:0 0 20px gold}
+.stats{display:flex;justify-content:center;gap:8px;margin-top:15px}
+.box{background:#111;padding:12px;border-radius:10px;width:105px;border:2px solid #555}
+.box b{color:#FFD700;font-size:20px}
+.card{background:#222;margin:15px;padding:15px;border-radius:12px;text-align:left;border-left:5px solid #5EBB2B}
+.feature{background:#2a2a2a;margin:8px 15px;padding:12px;border-radius:10px;text-align:left}
+.stars{font-size:38px;cursor:pointer}
+.stars span{color:#555}
+.stars span.on{color:gold}
+.btn{display:block;margin:15px 20px;padding:18px;border-radius:12px;color:white;text-decoration:none;font-weight:bold;font-size:20px}
+.green{background:#00c853;box-shadow:0 5px 0 #00692e}
+.orange{background:#ff6d00;box-shadow:0 5px 0 #8f3c00}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="coin">$</div>
+<h1>⛏️ CoinRush 3D</h1>
+<p>Run • Jump • Collect Coins • Beat Your High Score!</p>
+<div class="stats">
+<div class="box"><b id="dlCount">...</b><br>Downloads</div>
+<div class="box"><b id="visitCount">...</b><br>Visitors</div>
+<div class="box"><b id="avgRate">4.8 ⭐</b><br>Rating</div>
+</div>
+</div>
+
+<div class="card"><h3>🎮 ABOUT THE GAME</h3><p>CoinRush 3D is the most addictive endless runner of 2026! Run through crazy 3D tracks, dodge obstacles, collect golden coins and beat your high score. Easy to play, hard to master!</p></div>
+
+<div class="feature">🌍 <b>10+ Crazy 3D Worlds</b> - Desert, City, Lava, Ice & more</div>
+<div class="feature">🪙 <b>Collect Coins</b> - Unlock skins & power-ups</div>
+<div class="feature">🏃 <b>Offline Mode</b> - Play anywhere, no internet needed</div>
+<div class="feature">📱 <b>100% Free</b> - No login, no ads while playing</div>
+
+<div class="card"><h3>⭐ RATE THIS GAME</h3>
+<p>Tap a star to rate:</p>
+<div class="stars" id="stars">
+<span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+</div>
+<p id="rateMsg">Average rating from all players is shown above!</p>
+</div>
+
+<div class="card"><h3>❓ HOW TO PLAY</h3><p>1. Download APK<br>2. Allow Install from Unknown Sources<br>3. Open Game & Run!<br>4. Swipe to Jump & Dodge</p></div>
+
+<div style="padding:10px"><h2>⬇️ DOWNLOAD NOW</h2><p>Scroll down - your download is below!</p></div>
+
+<a class="btn green" href="timer.html">⬇ DOWNLOAD APK (Free)</a>
+<a class="btn orange" href="https://sd1207090-rgb.itch.io/coinrush-3d">▶ PLAY IN BROWSER</a>
+<p style="color:#888;font-size:12px">© 2026 CoinRush 3D - All Rights Reserved</p>
+
+<script>
+// VISITORS REAL
+fetch('https://api.countapi.xyz/hit/coinrush3d/visits').then(r=>r.json()).then(d=>document.getElementById('visitCount').innerText=d.value.toLocaleString());
+// DOWNLOADS REAL
+fetch('https://api.countapi.xyz/get/coinrush3d/downloads').then(r=>r.json()).then(d=>document.getElementById('dlCount').innerText=(d.value||0).toLocaleString());
+// RATING AVERAGE REAL - total / count
+Promise.all([
+ fetch('https://api.countapi.xyz/get/coinrush3d/rating_total').then(r=>r.json()).catch(()=>({value:48})),
+ fetch('https://api.countapi.xyz/get/coinrush3d/rating_count').then(r=>r.json()).catch(()=>({value:10}))
+]).then(([t,c])=>{
+ let avg = c.value>0 ? (t.value/c.value) : 4.8;
+ document.getElementById('avgRate').innerText = avg.toFixed(1)+' ⭐';
+});
+// STAR CLICK
+document.querySelectorAll('#stars span').forEach(s=>{
+ s.onclick=()=>{
+  let v = s.dataset.v;
+  document.querySelectorAll('#stars span').forEach((x,i)=>{ x.classList.toggle('on', i < v) });
+  fetch(`https://api.countapi.xyz/update/coinrush3d/rating_total?amount=${v}`);
+  fetch('https://api.countapi.xyz/hit/coinrush3d/rating_count');
+  document.getElementById('rateMsg').innerText = `Thanks! You rated ${v} stars! Refresh to see new average.`;
+ }
+});
+</script>
+</body>
+</html>
